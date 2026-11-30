@@ -19,6 +19,12 @@ public class Player_Scrip : MonoBehaviour
     public float Gravity = 3;
     public bool OnGround = false;
     public List<GameObject> Touching;
+    public int Direction = 1;
+    public float TD = 3;
+    public float MTD = 5;
+    public float Charge_Time = 1;
+    public float Current_Charge = 0;
+    private bool Charging = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -34,11 +40,13 @@ public class Player_Scrip : MonoBehaviour
         if (Keyboard.current.dKey.isPressed)
         {
             vel.x = Speed;
+            Direction = 1;
         }
 
         else if (Keyboard.current.aKey.isPressed)
         {
             vel.x = -Speed;
+            Direction = -1;
         }
 
         else
@@ -55,7 +63,11 @@ public class Player_Scrip : MonoBehaviour
 
         RB.linearVelocity = vel;
 
-        
+        if(Keyboard.current.tKey.wasPressedThisFrame)
+        {
+            //Charging = true;
+            transform.position += new Vector3 (TD * Direction, 0, 0);
+        }
     }
 
     public bool CanJump()
