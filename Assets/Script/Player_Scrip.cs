@@ -12,7 +12,7 @@ public class Player_Scrip : MonoBehaviour
 
     public Rigidbody2D RB;
     public Collider2D Coll;
-    //public ParticleSystem PS;
+    public ParticleSystem PS;
     //public AudioSource AS;
     public float Speed = 5;
     public float Jump_Force = 10;
@@ -41,12 +41,14 @@ public class Player_Scrip : MonoBehaviour
         {
             vel.x = Speed;
             Direction = 1;
+            //PS.Emit(5);
         }
 
         else if (Keyboard.current.aKey.isPressed)
         {
             vel.x = -Speed;
             Direction = -1;
+            //PS.Emit(5);
         }
 
         else
