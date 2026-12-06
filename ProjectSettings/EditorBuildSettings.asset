@@ -14,6 +14,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Admin Room.unity
     guid: aa1ba2326ccc8cf47bfff7346f766d51
+  - enabled: 1
+    path: Assets/Scenes/Game_Fin.unity
+    guid: 36a4decc4a6ece5458e469573c492788
+  - enabled: 1
+    path: Assets/Scenes/Game Over.unity
+    guid: e5197008ef4f9db45a8f8b63cefb3652
+  - enabled: 1
+    path: Assets/Scenes/Tutorial.unity
+    guid: 72a2aaf79db91144980746d4c6ba5104
+  - enabled: 1
+    path: Assets/Scenes/Win.unity
+    guid: 9a53e9c4a241f1644b8ebe7e71550fe7
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

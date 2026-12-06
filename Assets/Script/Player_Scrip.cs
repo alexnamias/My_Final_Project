@@ -32,6 +32,7 @@ public class Player_Scrip : MonoBehaviour
     private bool Attacking = false;
 
     public Attack_Script Hitbox;
+    public static string LastLevel;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -42,7 +43,6 @@ public class Player_Scrip : MonoBehaviour
 
         An = GetComponent<Animator>();
 
-       
     }
 
     // Update is called once per frame
@@ -115,6 +115,16 @@ public class Player_Scrip : MonoBehaviour
         OnGround = true;
 
         //An.SetTrigger("Jump");
+        if (other.gameObject.CompareTag("Hazard"))
+        {
+            //Run your 'you lose' function!
+            Die();
+        }
+
+        if (other.gameObject.CompareTag("Win"))
+        {
+            Win();
+        }
     }
 
     private void OnCollisionExit2D(Collision2D other)
@@ -151,6 +161,17 @@ public class Player_Scrip : MonoBehaviour
         Debug.Log("PLAYER: FinishAttack ejecutado");
         Hitbox.DisableHitbox();
         Attacking = false;
+    }
+
+    public void Die()
+    {
+        LastLevel = SceneManager.GetActiveScene().name;
+        SceneManager.LoadScene("Game Over");
+    }
+
+    public void Win()
+    {
+        SceneManager.LoadScene("Win");
     }
 }
 
