@@ -29,15 +29,25 @@ public class Attack_Script : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.CompareTag("Enemy")) return;
+        //if (!other.CompareTag("Enemy")) return;
+        Debug.Log("HITBOX: Toque Con" + other.name);
 
         EnemyHealth Enemy = other.GetComponentInParent<EnemyHealth>();
 
-        if (Enemy == null || HitEnemies.Contains(Enemy)) return;
+        //if (Enemy == null || HitEnemies.Contains(Enemy)) return;
+        if (Enemy == null)
+        {
+            Debug.Log("No se encontro EnemyHealth");
+            return;
+        }
+
+        if (HitEnemies.Contains(Enemy)) return;
+
 
         HitEnemies.Add(Enemy);
 
         Enemy.TakeDamage(Damage);
+        Debug.Log("Enemigo recibio daño. Vida restante: " + Enemy.Health);
     }
 }
    /*  Start is called once before the first execution of Update after the MonoBehaviour is created

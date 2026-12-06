@@ -134,18 +134,21 @@ public class Player_Scrip : MonoBehaviour
     public void EnableAttackHitBox()
     {
         //AttackHitbox.enabled = true;
+        Debug.Log("Player: Activando hitbox");
         Hitbox.EnableHitBox();
     }
 
     public void DisableAttackHitBox()
-    { 
+    {
         //AttackHitbox.enabled = false;
+        Debug.Log("Player: Desactivando hitbox");
         Hitbox.DisableHitbox();
     }
 
     public void FinishAttack()
     {
         //AttackHitbox.enabled = false;
+        Debug.Log("PLAYER: FinishAttack ejecutado");
         Hitbox.DisableHitbox();
         Attacking = false;
     }

@@ -83,15 +83,15 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0
-    functionName: DisableAttackHitBox
+  - time: 0.083333336
+    functionName: FinishAttack
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0
-    functionName: FinishAttack
+  - time: 0.083333336
+    functionName: DisableAttackHitBox
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
