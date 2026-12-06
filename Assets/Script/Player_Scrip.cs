@@ -25,16 +25,32 @@ public class Player_Scrip : MonoBehaviour
     public float Charge_Time = 1;
     public float Current_Charge = 0;
     private bool Charging = false;
+    private Animator An;
+
+    public Collider2D AttackHitbox;
+    public int AttackDamage = 1;
+    private bool Attacking = false;
+
+    public Attack_Script Hitbox;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         RB.gravityScale = Gravity;
+
+        CheckFlip();
+
+        An = GetComponent<Animator>();
+
+       
     }
 
     // Update is called once per frame
     void Update()
     {
+
+        An.SetFloat("Horizontal", Mathf.Abs(RB.linearVelocity.x));
+        An.SetBool("IsGround", OnGround);
         Vector2 vel = RB.linearVelocity;
 
         if (Keyboard.current.dKey.isPressed)
@@ -56,11 +72,14 @@ public class Player_Scrip : MonoBehaviour
             vel.x = 0;
         }
 
+        CheckFlip();
+
         if (Keyboard.current.spaceKey.wasPressedThisFrame && CanJump())
         {
             vel.y = Jump_Force;
             //PS.Emit(5);
             //AS.PlayOneShot(JumpS)
+            An.SetTrigger("Jump");
         }
 
         RB.linearVelocity = vel;
@@ -70,6 +89,13 @@ public class Player_Scrip : MonoBehaviour
             //Charging = true;
             transform.position += new Vector3 (TD * Direction, 0, 0);
         }
+
+        if (Keyboard.current.kKey.wasPressedThisFrame && !Attacking)
+        {
+            Attacking = true;
+            Hitbox.ResetHits();
+            An.SetTrigger("Attack");
+        }    
     }
 
     public bool CanJump()
@@ -77,19 +103,51 @@ public class Player_Scrip : MonoBehaviour
         if (Touching.Count > 0) return true;
         else return false;
         //return OnGround;
+        //An.SetTrigger("Jump");
     }
 
     private void OnCollisionEnter2D(Collision2D other)
     {
-        //OnGround = true;
+        //
 
         if (!Touching.Contains(other.gameObject)) Touching.Add(other.gameObject);
+        
+        OnGround = true;
+
+        //An.SetTrigger("Jump");
     }
 
     private void OnCollisionExit2D(Collision2D other)
     {
-        //OnGround = false;
+        //
         Touching.Remove(other.gameObject);
+        OnGround = false;
+
+        //An.SetTrigger("Jump");
+    }
+
+    void CheckFlip()
+    {
+        transform.localScale = new Vector3(Direction, 1, 1);
+    }
+
+    public void EnableAttackHitBox()
+    {
+        //AttackHitbox.enabled = true;
+        Hitbox.EnableHitBox();
+    }
+
+    public void DisableAttackHitBox()
+    { 
+        //AttackHitbox.enabled = false;
+        Hitbox.DisableHitbox();
+    }
+
+    public void FinishAttack()
+    {
+        //AttackHitbox.enabled = false;
+        Hitbox.DisableHitbox();
+        Attacking = false;
     }
 }
 

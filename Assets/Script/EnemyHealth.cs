@@ -1,0 +1,27 @@
+using UnityEngine;
+
+public class EnemyHealth : MonoBehaviour
+{
+    public int Health = 3;
+
+    public void TakeDamage(int Damage)
+    {
+        Health -= Damage;
+
+        if (Health <= 0)
+        {
+            Destroy(gameObject);
+        }    
+    }
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}
