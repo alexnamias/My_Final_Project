@@ -15,7 +15,7 @@ public class EnemyDM : MonoBehaviour
 
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+   /* private void OnTriggerEnter2D(Collider2D other)
     {
         PlayerHealth Player = other.GetComponentInParent<PlayerHealth>();
 
@@ -23,7 +23,7 @@ public class EnemyDM : MonoBehaviour
         {
             Player.TakeDamage(Damage);
         }
-    }
+    }*/
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
