@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class Attack_Script : MonoBehaviour
 {
-
+   
     public int Damage = 1;
     private List<EnemyHealth> HitEnemies = new List<EnemyHealth>();
     private void Start()
@@ -39,10 +39,10 @@ public class Attack_Script : MonoBehaviour
         {
             Debug.Log("No se encontro EnemyHealth");
             return;
+            
         }
 
         if (HitEnemies.Contains(Enemy)) return;
-
 
         HitEnemies.Add(Enemy);
 

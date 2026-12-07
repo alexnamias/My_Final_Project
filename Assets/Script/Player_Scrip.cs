@@ -13,7 +13,8 @@ public class Player_Scrip : MonoBehaviour
     public Rigidbody2D RB;
     public Collider2D Coll;
     public ParticleSystem PS;
-    //public AudioSource AS;
+    public AudioSource AS;
+    public PlayerSound PSC;
     public float Speed = 5;
     public float Jump_Force = 10;
     public float Gravity = 3;
@@ -95,6 +96,8 @@ public class Player_Scrip : MonoBehaviour
             Attacking = true;
             Hitbox.ResetHits();
             An.SetTrigger("Attack");
+            //PSC.PlayJump();
+
         }    
     }
 
@@ -113,6 +116,7 @@ public class Player_Scrip : MonoBehaviour
         if (!Touching.Contains(other.gameObject)) Touching.Add(other.gameObject);
         
         OnGround = true;
+        
 
         //An.SetTrigger("Jump");
         if (other.gameObject.CompareTag("Hazard"))
@@ -132,6 +136,7 @@ public class Player_Scrip : MonoBehaviour
         //
         Touching.Remove(other.gameObject);
         OnGround = false;
+        PSC.PlayJump();
 
         //An.SetTrigger("Jump");
     }
