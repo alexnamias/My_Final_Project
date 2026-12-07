@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -7,6 +8,8 @@ public class PlayerHealth : MonoBehaviour
     public float ITime = 1.5f;
     public TMP_Text HealthText;
     private float NextDamageT = 0;
+    public static string LastLevel;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -24,7 +27,8 @@ public class PlayerHealth : MonoBehaviour
 
         if (Health <= 0)
         {
-            Destroy(gameObject);
+            LastLevel = SceneManager.GetActiveScene().name;
+            SceneManager.LoadScene("Game Over");
         }
     }
 
