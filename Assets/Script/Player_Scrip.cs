@@ -35,6 +35,10 @@ public class Player_Scrip : MonoBehaviour
     public Attack_Script Hitbox;
     public static string LastLevel;
 
+    public GameObject TeleportPreview;
+    private bool IsTeleporting = false;
+    private Vector3 TeleportPosition;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -84,11 +88,28 @@ public class Player_Scrip : MonoBehaviour
         }
 
         RB.linearVelocity = vel;
+        if (Keyboard.current.tKey.wasPressedThisFrame)
+        {
+            IsTeleporting = true;
+            TeleportPreview.SetActive(true);
+        }
+        
+        if (IsTeleporting)
+        {
+            TeleportPosition = transform.position + new Vector3(TD * Direction, 0, 0);
 
-        if(Keyboard.current.tKey.wasPressedThisFrame)
+            TeleportPreview.transform.position = TeleportPosition;
+
+        }
+
+        if(Keyboard.current.tKey.wasReleasedThisFrame && IsTeleporting)
         {
             //Charging = true;
-            transform.position += new Vector3 (TD * Direction, 0, 0);
+            transform.position = TeleportPosition;
+
+            TeleportPreview.SetActive(false);
+
+            IsTeleporting = false;
         }
 
         if (Keyboard.current.kKey.wasPressedThisFrame && !Attacking)
@@ -98,7 +119,9 @@ public class Player_Scrip : MonoBehaviour
             An.SetTrigger("Attack");
             //PSC.PlayJump();
 
-        }    
+        }  
+        
+        
     }
 
     public bool CanJump()
