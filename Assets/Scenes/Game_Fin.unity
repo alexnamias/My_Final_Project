@@ -6330,7 +6330,7 @@ Transform:
   m_GameObject: {fileID: 1013148814}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 33.1071, y: -0.801, z: 2}
+  m_LocalPosition: {x: 33.103, y: -0.783, z: 2}
   m_LocalScale: {x: 73.53638, y: 0.0775, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11612,15 +11612,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8668517142871701609, guid: 79f7c6874ac149746b43c23d625a74a0, type: 3}
       propertyPath: m_Size.x
-      value: 0.41728878
+      value: 0.19570804
+      objectReference: {fileID: 0}
+    - target: {fileID: 8668517142871701609, guid: 79f7c6874ac149746b43c23d625a74a0, type: 3}
+      propertyPath: m_Size.y
+      value: 0.5040784
       objectReference: {fileID: 0}
     - target: {fileID: 8668517142871701609, guid: 79f7c6874ac149746b43c23d625a74a0, type: 3}
       propertyPath: m_Offset.x
-      value: -0.110425234
+      value: -0.061876655
       objectReference: {fileID: 0}
     - target: {fileID: 8668517142871701609, guid: 79f7c6874ac149746b43c23d625a74a0, type: 3}
       propertyPath: m_Offset.y
-      value: -0.010801852
+      value: -0.0643298
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
